@@ -1,0 +1,28 @@
+https://leetcode.com/problems/product-of-the-last-k-numbers 23-11-26
+
+class ProductOfNumbers {
+    ArrayList<Integer> al;
+    public ProductOfNumbers() {
+        al = new ArrayList<>();
+    }
+    
+    public void add(int num) {
+        if(num==0){
+            al = new ArrayList<>();
+            return;
+        }
+        if(al.isEmpty()){
+            al.add(num);
+        }
+        else{
+            al.add(al.get(al.size()-1)*num);
+        }
+    }
+    
+    public int getProduct(int k) {
+        int n = al.size();
+        if(n<k) return 0;
+        if(n==k) return al.get(n-1);
+        return al.get(n-1) / al.get(n-k-1);
+    }
+}
