@@ -1,0 +1,27 @@
+https://leetcode.com/problems/intersection-of-two-arrays-ii/ 09-12-26
+
+class Solution {
+    public int[] intersect(int[] nums1, int[] nums2) {
+        int[] f2 = new int[1001];
+        int[] f1 = new int[1001];
+        for(int i=0;i<nums1.length;i++){
+            f1[nums1[i]]++;
+        }
+        for(int i=0;i<nums2.length;i++){
+            f2[nums2[i]]++;
+        }
+        int size=0;
+        for(int i=0;i<=1000;i++){
+            size += Math.min(f1[i],f2[i]);
+        }
+        int[] ans = new int[size];
+        int ind=0;
+        for(int i=0;i<=1000;i++){
+            int len = Math.min(f1[i],f2[i]);
+            for(int q=0;q<len;q++){
+                ans[ind++] = i;
+            }
+        }
+        return ans;
+    }
+}
