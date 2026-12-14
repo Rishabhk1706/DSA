@@ -1,0 +1,18 @@
+https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number 14-12-26
+
+class Solution {
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+        int[] l = new int[nums.length];
+        int k=0;
+        for(int i : nums){
+            int c=0;
+            for(int j : nums){
+                if(i>j){
+                    c+=1;
+                }
+            }
+            l[k++] = c;
+        }
+        return l;
+    }
+}
