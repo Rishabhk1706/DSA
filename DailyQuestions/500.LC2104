@@ -1,0 +1,70 @@
+https://leetcode.com/problems/sum-of-subarray-ranges 20-12-26
+
+class Solution {
+    public long subArrayRanges(int[] nums) {
+        int n=nums.length;
+        int[] prevsm=new int[n];
+        int[] nextsm=new int[n];
+        int[] prevgr=new int[n];
+        int[] nextgr=new int[n];
+        ArrayDeque<Integer> st = new ArrayDeque<>();
+        for(int i=0;i<n;i++){
+            while(!st.isEmpty() && nums[st.peek()]>nums[i]){
+                st.pop();
+            }
+            if(st.isEmpty()){
+                prevsm[i]=-1;
+            }
+            else{
+                prevsm[i]=st.peek();
+            }
+            st.push(i);
+        }
+        st.clear();
+        for(int i=n-1;i>=0;i--){
+            while(!st.isEmpty() && nums[st.peek()]>=nums[i]){
+                st.pop();
+            }
+            if(st.isEmpty()){
+                nextsm[i]=n;
+            }
+            else{
+                nextsm[i]=st.peek();
+            }
+            st.push(i);
+        }
+        st.clear();
+        for(int i=0;i<n;i++){
+            while(!st.isEmpty() && nums[st.peek()]<nums[i]){
+                st.pop();
+            }
+            if(st.isEmpty()){
+                prevgr[i]=-1;
+            }
+            else{
+                prevgr[i]=st.peek();
+            }
+            st.push(i);
+        }
+        st.clear();
+        for(int i=n-1;i>=0;i--){
+            while(!st.isEmpty() && nums[st.peek()]<=nums[i]){
+                st.pop();
+            }
+            if(st.isEmpty()){
+                nextgr[i]=n;
+            }
+            else{
+                nextgr[i]=st.peek();
+            }
+            st.push(i);
+        }
+        long sum=0;
+        for(int i=0;i<n;i++){
+            long small=(long)(nextsm[i]-i)*(i-prevsm[i])*nums[i];
+            long large=(long)(nextgr[i]-i)*(i-prevgr[i])*nums[i];
+            sum=sum+(large-small);
+        }
+        return sum;
+    }
+}
