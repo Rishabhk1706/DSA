@@ -1,0 +1,14 @@
+https://leetcode.com/problems/toggle-light-bulbs 26-12-26
+
+class Solution {
+    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+        HashSet<Integer> set = new HashSet<>();
+        for(int e : bulbs){
+            if(set.contains(e)) set.remove(e);
+            else set.add(e);
+        }
+        ArrayList<Integer> al = new ArrayList<>(set);
+        Collections.sort(al);
+        return al;
+    }
+}
