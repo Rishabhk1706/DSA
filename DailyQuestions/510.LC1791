@@ -1,0 +1,19 @@
+https://leetcode.com/problems/find-center-of-star-graph/description 31-12-26
+
+class Solution {
+    public int findCenter(int[][] edges) {
+        int a=edges[0][0];
+        int b=edges[0][1];
+        int c=0,d=0;
+        for(int[] i : edges){
+            if(a==i[0] || a==i[1]){
+                c+=1;
+            }
+            if(b==i[0] || b==i[1]){
+                d+=1;
+            }
+        }
+        if(c>d) return a;
+        else return b;
+    }
+}
